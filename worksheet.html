@@ -177,7 +177,7 @@ function download(){let blob=new Blob([JSON.stringify({entries:saved,unmatched:e
 el('backup').onclick=download;
 el('import').onclick=()=>el('importFile').click();
 el('importFile').onchange=async e=>{let file=e.target.files?.[0];if(!file)return;try{let object=JSON.parse(await file.text());let res=importObject(object);alert('Imported '+res.mapped+' entries; '+res.unmatched+' preserved for review. Existing worksheet data was not overwritten.')}catch(err){alert('Import failed: '+err.message)}e.target.value=''};
-fillFourthTwistingCurl();render();
+render();
 </script>
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js';
